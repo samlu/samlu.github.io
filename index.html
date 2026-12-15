@@ -124,7 +124,7 @@
   </header>
 
   <div class="gh-stats">
-    <div class="gh-stat"><span class="value">153</span><span class="label">CamMonitor GitHub stars</span></div>
+    <div class="gh-stat"><span class="value" id="cammonitor-stars">154</span><span class="label">CamMonitor GitHub stars</span></div>
     <div class="gh-stat"><span class="value">13</span><span class="label">Apps on Google Play (incl. Pro editions)</span></div>
     <div class="gh-stat"><span class="value">4.6 ★</span><span class="label">AppMgr III store rating · 525K ratings</span></div>
     <div class="gh-stat"><span class="value">2011</span><span class="label">Google I/O Developer Sandbox</span></div>
@@ -158,8 +158,8 @@
       </div>
       <div class="repo-foot">
         <span><span class="lang-dot"></span>Kotlin</span>
-        <span>★ 153</span>
-        <span>⑂ 26 forks</span>
+        <span>★ <span id="cammonitor-stars-repo">154</span></span>
+        <span>⑂ <span id="cammonitor-forks">26</span> forks</span>
         <span>Requires Android 9.0 (API 28)+ · 720p video + audio</span>
       </div>
     </div>
@@ -239,5 +239,20 @@
     <a href="https://github.com/samlu">github.com/samlu ↗</a>
   </footer>
 </div>
+<script>
+fetch("https://api.github.com/repos/samlu/CamMonitor", {headers: {"Accept": "application/vnd.github+json"}})
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (repo) {
+    if (!repo) return;
+    if (Number.isInteger(repo.stargazers_count)) {
+      document.getElementById("cammonitor-stars").textContent = repo.stargazers_count;
+      document.getElementById("cammonitor-stars-repo").textContent = repo.stargazers_count;
+    }
+    if (Number.isInteger(repo.forks_count)) {
+      document.getElementById("cammonitor-forks").textContent = repo.forks_count;
+    }
+  })
+  .catch(function () {});
+</script>
 </body>
 </html>
